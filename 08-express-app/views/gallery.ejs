@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+
+<section class="page-section">
+    <h1>Gallery</h1>
+    <div class="gallery-grid">
+        <% images.forEach(function(img) { %>
+            <div class="gallery-item">
+                <img src="<%= img.src %>" alt="<%= img.caption %>" loading="lazy" />
+                <div class="gallery-caption"><%= img.caption %></div>
+            </div>
+        <% }); %>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

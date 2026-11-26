@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concentric Circles</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: #f1f5f9;
+      text-align: center;
+    }
+
+    p.subtitle {
+      font-size: 1rem;
+      color: #94a3b8;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    /* ── Stage where circles are displayed ── */
+    .stage {
+      width: 200px;
+      height: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 36px;
+      position: relative;
+    }
+
+    /* Container for concentric circles */
+    .concentric-wrapper {
+      position: relative;
+      width: 60px;   /* matches the outer circle diameter */
+      height: 60px;
+    }
+
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform 0.3s ease;
+    }
+
+    .circle:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    /* Outer Circle — Radius = 30px → Diameter = 60px */
+    .circle-outer {
+      width: 60px;
+      height: 60px;
+      background-color: #e74c3c;
+      box-shadow: 0 0 20px rgba(231, 76, 60, 0.5),
+                  inset 0 0 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Middle Circle — Radius = 20px → Diameter = 40px */
+    .circle-middle {
+      width: 40px;
+      height: 40px;
+      background-color: #2ecc71;
+      box-shadow: 0 0 18px rgba(46, 204, 113, 0.5),
+                  inset 0 0 10px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Inner Circle — Radius = 10px → Diameter = 20px */
+    .circle-inner {
+      width: 20px;
+      height: 20px;
+      background-color: #3498db;
+      box-shadow: 0 0 16px rgba(52, 152, 219, 0.5),
+                  inset 0 0 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ── Legend below the circles ── */
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 380px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px 24px;
+      border-radius: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .legend-color {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .legend-name {
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .legend-spec {
+      color: #94a3b8;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Concentric Circles</h1>
+  <p class="subtitle">3 concentric circles with radii 10px, 20px &amp; 30px</p>
+
+  <div class="stage">
+    <div class="concentric-wrapper">
+      <!-- Outer = radius 30px (diameter 60px) -->
+      <div class="circle circle-outer" title="Radius: 30px"></div>
+      <!-- Middle = radius 20px (diameter 40px) -->
+      <div class="circle circle-middle" title="Radius: 20px"></div>
+      <!-- Inner = radius 10px (diameter 20px) -->
+      <div class="circle circle-inner" title="Radius: 10px"></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <span class="legend-name">
+        <span class="legend-color" style="background:#e74c3c;"></span>
+        Outer Circle
+      </span>
+      <span class="legend-spec">radius: 30px</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-name">
+        <span class="legend-color" style="background:#2ecc71;"></span>
+        Middle Circle
+      </span>
+      <span class="legend-spec">radius: 20px</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-name">
+        <span class="legend-color" style="background:#3498db;"></span>
+        Inner Circle
+      </span>
+      <span class="legend-spec">radius: 10px</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ten Cards</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f0f2f5 0%, #e2e8f0 100%);
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 12px;
+      color: #1e293b;
+      font-size: 2.2rem;
+      font-weight: 800;
+    }
+
+    p.subtitle {
+      text-align: center;
+      color: #64748b;
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+    }
+
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      width: 240px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Image with gradient placeholder fallback */
+    .card-img-wrapper {
+      width: 100%;
+      height: 160px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-img-wrapper img {
+      transform: scale(1.06);
+    }
+
+    /* Gradient placeholder shown while image loads or if it fails */
+    .card-img-wrapper .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: rgba(255,255,255,0.7);
+      z-index: 0;
+    }
+
+    .card-img-wrapper img {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-body {
+      padding: 18px 16px;
+    }
+
+    .card-body h3 {
+      font-size: 1.1rem;
+      color: #1e293b;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .card-body p {
+      font-size: 0.9rem;
+      color: #64748b;
+      line-height: 1.55;
+    }
+
+    .card-number {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #94a3b8;
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ten Cards</h1>
+  <p class="subtitle">Horizontally aligned cards with images, titles &amp; descriptions</p>
+
+  <div class="cards-container">
+
+    <div class="card">
+      <div class="card-img-wrapper" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+        <div class="placeholder">🏔️</div>
+        <img src="https://picsum.photos/seed/card1/400/300" alt="Mountain scenery" loading="lazy"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="card-body">
+        <span class="card-number">CARD 01</span>
+        <h3>Mountain Escape</h3>
+        <p>Discover breathtaking mountain views and serene trails perfect for your next adventure.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrapper" style="background: linear-gradient(135deg, #11998e, #38ef7d);">
+        <div class="placeholder">🌊</div>
+        <img src="https://picsum.photos/seed/card2/400/300" alt="Ocean view" loading="lazy"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="card-body">
+        <span class="card-number">CARD 02</span>
+        <h3>Ocean Breeze</h3>
+        <p>Relax by the ocean with golden sands and crystal-clear waters stretching to the horizon.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrapper" style="background: linear-gradient(135deg, #fc5c7d, #6a82fb);">
+        <div class="placeholder">🌃</div>
+        <img src="https://picsum.photos/seed/card3/400/300" alt="City skyline at night" loading="lazy"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="card-body">
+        <span class="card-number">CARD 03</span>
+        <h3>City Lights</h3>
+        <p>Experience the vibrant nightlife and stunning skyline of a modern metropolitan city.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrapper" style="background: linear-gradient(135deg, #56ab2f, #a8e063);">
+        <div class="placeholder">🌲</div>
+        <img src="https://picsum.photos/seed/card4/400/300" alt="Dense green forest" loading="lazy"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="card-body">
+        <span class="card-number">CARD 04</span>
+        <h3>Forest Retreat</h3>
+        <p>Immerse yourself in lush green forests and enjoy the tranquility of nature's embrace.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrapper" style="background: linear-gradient(135deg, #f7971e, #ffd200);">
+        <div class="placeholder">🏜️</div>
+        <img src="https://picsum.photos/seed/card5/400/300" alt="Golden desert dunes" loading="lazy"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="card-body">
+        <span class="card-number">CARD 05</span>
+        <h3>Desert Dunes</h3>
+        <p>Explore the vast, golden desert landscapes under an endless sky of stars at night.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrapper" style="background: linear-gradient(135deg, #2193b0, #6dd5ed);">
+        <div class="placeholder">🏞️</div>
+        <img src="https://picsum.photos/seed/card6/400/300" alt="Calm lakeside" loading="lazy"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="card-body">
+        <span class="card-number">CARD 06</span>
+        <h3>Lakeside Calm</h3>
+        <p>Find peace by a quiet lake surrounded by gentle hills and whispering trees.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrapper" style="background: linear-gradient(135deg, #ddd6f3, #faaca8);">
+        <div class="placeholder">❄️</div>
+        <img src="https://picsum.photos/seed/card7/400/300" alt="Snow-covered landscape" loading="lazy"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="card-body">
+        <span class="card-number">CARD 07</span>
+        <h3>Winter Wonderland</h3>
+        <p>Embrace the beauty of snow-covered landscapes perfect for winter sports and cozy evenings.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrapper" style="background: linear-gradient(135deg, #ee9ca7, #ffdde1);">
+        <div class="placeholder">🌴</div>
+        <img src="https://picsum.photos/seed/card8/400/300" alt="Tropical island" loading="lazy"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="card-body">
+        <span class="card-number">CARD 08</span>
+        <h3>Tropical Paradise</h3>
+        <p>Soak in the sunshine on a tropical island with palm trees and turquoise lagoons.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrapper" style="background: linear-gradient(135deg, #c9d6ff, #e2e2e2);">
+        <div class="placeholder">🏘️</div>
+        <img src="https://picsum.photos/seed/card9/400/300" alt="Historic village" loading="lazy"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="card-body">
+        <span class="card-number">CARD 09</span>
+        <h3>Historic Village</h3>
+        <p>Wander through cobblestone streets and discover the charm of an old-world village.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrapper" style="background: linear-gradient(135deg, #f2994a, #f2c94c);">
+        <div class="placeholder">🌅</div>
+        <img src="https://picsum.photos/seed/card10/400/300" alt="Sunrise from peak" loading="lazy"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="card-body">
+        <span class="card-number">CARD 10</span>
+        <h3>Sunrise Peak</h3>
+        <p>Catch the perfect sunrise from a mountain peak with panoramic views all around.</p>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

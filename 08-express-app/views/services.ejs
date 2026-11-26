@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+
+<section class="page-section">
+    <h1>Our Services</h1>
+    <div class="services-grid">
+        <% services.forEach(function(s) { %>
+            <div class="service-card">
+                <div class="service-icon"><%= s.icon %></div>
+                <h3><%= s.name %></h3>
+                <p><%= s.desc %></p>
+            </div>
+        <% }); %>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

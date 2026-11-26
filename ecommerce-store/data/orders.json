@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1001,
+    "date": "2026-11-25T19:07:03.924Z",
+    "items": [
+      {
+        "name": "Hand-thrown Mug",
+        "price": 520,
+        "qty": 2
+      }
+    ],
+    "subtotal": 1040,
+    "delivery": 0,
+    "total": 1040,
+    "customer": {
+      "name": "ujjwal kushwaha",
+      "phone": "8545952725",
+      "address": "none",
+      "city": "non",
+      "pincode": "234567"
+    },
+    "payment": {
+      "method": "Cash on delivery",
+      "reference": "COD"
+    }
+  },
+  {
+    "id": 1002,
+    "date": "2026-11-26T10:50:21.396Z",
+    "items": [
+      {
+        "name": "Sandalwood Candle",
+        "price": 450,
+        "qty": 1
+      },
+      {
+        "name": "Terracotta Planter",
+        "price": 380,
+        "qty": 1
+      },
+      {
+        "name": "Task Lamp",
+        "price": 2290,
+        "qty": 1
+      }
+    ],
+    "subtotal": 3120,
+    "delivery": 0,
+    "total": 3120,
+    "customer": {
+      "name": "charu",
+      "phone": "2342342342",
+      "address": "dubai",
+      "city": "kanopur",
+      "pincode": "232343"
+    },
+    "payment": {
+      "method": "Cash on delivery",
+      "reference": "COD"
+    }
+  }
+]

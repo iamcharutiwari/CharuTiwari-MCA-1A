@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake & Ladder – Roll. Climb. Win.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══════════════════════════════════════════ -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">🎲</span>
+      <span class="nav-title">Snake &amp; Ladder</span>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" id="newGameBtn" title="New Game">🔄 New Game</button>
+      <button class="nav-btn icon-btn" id="soundBtn" title="Toggle Sound">🔊</button>
+      <button class="nav-btn icon-btn" id="themeBtn" title="Toggle Theme">🌙</button>
+      <button class="nav-btn icon-btn" id="howToBtn" title="How to Play">❓</button>
+    </div>
+  </nav>
+
+  <!-- ═══ HOW TO PLAY MODAL ════════════════════════════════ -->
+  <div class="modal-overlay" id="howToModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeHowTo">✕</button>
+      <h2>🎲 How to Play</h2>
+      <ol class="how-to-list">
+        <li>Choose <strong>Player vs Player</strong> or <strong>Player vs Computer</strong>.</li>
+        <li>Players start at square <strong>0</strong>.</li>
+        <li>Click <strong>Roll Dice</strong> on your turn.</li>
+        <li>Your token moves forward by the dice value.</li>
+        <li>🪜 Land on a <strong>Ladder bottom</strong> → climb up!</li>
+        <li>🐍 Land on a <strong>Snake head</strong> → slide down!</li>
+        <li>You must roll the <strong>exact number</strong> to land on 100.</li>
+        <li>First to reach <strong>100</strong> wins! 🏆</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ═══ WINNER MODAL ════════════════════════════════════ -->
+  <div class="modal-overlay" id="winnerModal">
+    <div class="modal-box winner-box">
+      <div class="confetti-wrapper" id="confettiWrap"></div>
+      <div class="winner-emoji" id="winnerEmoji">🏆</div>
+      <h2 id="winnerTitle">Player 1 Wins!</h2>
+      <p id="winnerSub">Congratulations! You reached square 100!</p>
+      <button class="btn-primary" id="playAgainBtn">🎮 Play Again</button>
+    </div>
+  </div>
+
+  <!-- ═══ MAIN LAYOUT ══════════════════════════════════════ -->
+  <main class="game-layout">
+
+    <!-- LEFT PANEL: Player Info + Activity Log -->
+    <aside class="side-panel left-panel">
+
+      <!-- Mode Selector -->
+      <div class="panel-card mode-card">
+        <h3 class="card-title">⚙️ Game Mode</h3>
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="modePvP">👥 PvP</button>
+          <button class="mode-btn" id="modePvC">🤖 PvC</button>
+        </div>
+      </div>
+
+      <!-- Player 1 -->
+      <div class="panel-card player-card" id="p1Card">
+        <div class="player-header">
+          <span class="player-token p1-token">🔴</span>
+          <div class="player-meta">
+            <span class="player-name">Player 1</span>
+            <span class="player-turn-badge" id="p1TurnBadge">Your turn</span>
+          </div>
+        </div>
+        <div class="player-pos-row">
+          <span class="pos-label">Square</span>
+          <span class="pos-value" id="p1Pos">0</span>
+        </div>
+        <div class="player-progress-bar">
+          <div class="player-progress-fill p1-fill" id="p1Fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Player 2 -->
+      <div class="panel-card player-card" id="p2Card">
+        <div class="player-header">
+          <span class="player-token p2-token" id="p2Token">🔵</span>
+          <div class="player-meta">
+            <span class="player-name" id="p2Name">Player 2</span>
+            <span class="player-turn-badge hidden" id="p2TurnBadge">Your turn</span>
+          </div>
+        </div>
+        <div class="player-pos-row">
+          <span class="pos-label">Square</span>
+          <span class="pos-value" id="p2Pos">0</span>
+        </div>
+        <div class="player-progress-bar">
+          <div class="player-progress-fill p2-fill" id="p2Fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Activity Log -->
+      <div class="panel-card log-card">
+        <h3 class="card-title">📋 Activity Log</h3>
+        <ul class="activity-log" id="activityLog">
+          <li class="log-entry log-info">Game ready! Roll to start.</li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <!-- CENTRE: Board + Dice -->
+    <section class="board-section">
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <div class="status-pill" id="statusPill">🎲 Player 1's Turn</div>
+      </div>
+
+      <!-- Game Board -->
+      <div class="board-wrapper">
+        <div class="game-board" id="gameBoard">
+          <!-- 100 cells injected by JS -->
+        </div>
+        <!-- SVG Overlay for snakes & ladders -->
+        <svg class="board-svg" id="boardSvg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-ladder" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#34D399" />
+            </marker>
+            <marker id="arr-snake" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#F87171" />
+            </marker>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Dice Area -->
+      <div class="dice-area">
+        <div class="dice-face" id="diceFace">🎲</div>
+        <button class="btn-roll" id="rollBtn">Roll Dice</button>
+        <div class="dice-result" id="diceResult">–</div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT: Snake & Ladder Legend -->
+    <aside class="side-panel right-panel">
+
+      <div class="panel-card legend-card">
+        <h3 class="card-title">🗺️ Board Guide</h3>
+        <div class="legend-item"><span class="legend-dot ladder-dot"></span> Ladder (climb up)</div>
+        <div class="legend-item"><span class="legend-dot snake-dot"></span> Snake (slide down)</div>
+        <div class="legend-item"><span class="legend-dot p1-dot"></span> Player 1</div>
+        <div class="legend-item"><span class="legend-dot p2-dot"></span> Player 2</div>
+      </div>
+
+      <div class="panel-card legend-card">
+        <h3 class="card-title">🪜 Ladders</h3>
+        <ul class="positions-list" id="ladderList"></ul>
+      </div>
+
+      <div class="panel-card legend-card">
+        <h3 class="card-title">🐍 Snakes</h3>
+        <ul class="positions-list" id="snakeList"></ul>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

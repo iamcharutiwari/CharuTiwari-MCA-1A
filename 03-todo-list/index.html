@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Dark Dashboard To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ══════ SIDEBAR NAV RAIL ══════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-brand">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-text">
+          <span class="brand-name">TaskFlow</span>
+          <span class="brand-sub">Workspace v1.0</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-nav="all">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+          <span class="nav-badge" id="navAllBadge">0</span>
+        </button>
+        <button class="nav-item" data-nav="pending">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">Pending Tasks</span>
+          <span class="nav-badge badge-pending" id="navPendingBadge">0</span>
+        </button>
+        <button class="nav-item" data-nav="completed">
+          <span class="nav-icon">✅</span>
+          <span class="nav-label">Completed</span>
+          <span class="nav-badge badge-done" id="navDoneBadge">0</span>
+        </button>
+        <button class="nav-item" id="navClearCompleted">
+          <span class="nav-icon">🧹</span>
+          <span class="nav-label">Clear Completed</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-storage-box">
+        <div class="storage-header">
+          <span>Local Storage</span>
+          <span id="storagePercentText">0%</span>
+        </div>
+        <div class="storage-track">
+          <div class="storage-fill" id="storagePercentBar" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="sidebar-profile">
+        <div class="avatar">TF</div>
+        <div class="profile-info">
+          <span class="profile-name">Personal Space</span>
+          <span class="profile-role">Pro Organizer</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══════ MOBILE TOP BAR & BACKDROP ═════════════════════════ -->
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+    <span class="menu-icon">☰</span>
+  </button>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ══════ MAIN CONTENT ══════════════════════════════════════ -->
+  <div class="layout-wrapper">
+
+    <!-- ── TOP BAR ─────────────────────────────────────────── -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="breadcrumb">Workspace</span>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb active" id="activeBreadcrumb">Dashboard Overview</span>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search tasks by title…"
+            aria-label="Search tasks"
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="clear-search-btn hidden" title="Clear search">✕</button>
+        </div>
+        <button class="topbar-icon-btn" id="quickAddHeaderBtn" aria-label="Quick Add" title="Quick Add Task">+</button>
+        <div class="topbar-avatar" title="TaskFlow User">TF</div>
+      </div>
+    </header>
+
+    <!-- ── MAIN WORKSPACE ──────────────────────────────────── -->
+    <main class="workspace">
+
+      <!-- Welcome Header -->
+      <section class="welcome-section">
+        <div class="welcome-text">
+          <h1 class="welcome-heading">Welcome back! 👋</h1>
+          <p class="welcome-sub" id="dateDisplay">Loading date…</p>
+        </div>
+        <div class="welcome-actions">
+          <button class="btn-primary glow-btn" id="showAddFormBtn" aria-label="Add new task">
+            <span class="btn-plus">+</span> New Task
+          </button>
+        </div>
+      </section>
+
+      <!-- Hero Feature Banner -->
+      <section class="hero-banner">
+        <div class="banner-content">
+          <div class="banner-badge">⚡ Boosted Productivity</div>
+          <h2>Stay organized, conquer your day</h2>
+          <p>Prioritize high-impact assignments, reorder on the fly, and celebrate your completed milestones seamlessly.</p>
+        </div>
+        <div class="banner-graphic" aria-hidden="true">🎯</div>
+      </section>
+
+      <!-- Summary Cards -->
+      <section class="stats-row">
+        <div class="stat-card" data-filter-trigger="all" title="Filter by All tasks">
+          <div class="stat-icon total-icon">📋</div>
+          <div class="stat-info">
+            <span class="stat-value" id="totalCount">0</span>
+            <span class="stat-label">Total Tasks</span>
+          </div>
+          <span class="card-indicator"></span>
+        </div>
+        <div class="stat-card" data-filter-trigger="pending" title="Filter by Pending tasks">
+          <div class="stat-icon pending-icon">⏳</div>
+          <div class="stat-info">
+            <span class="stat-value" id="pendingCount">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+          <span class="card-indicator warning"></span>
+        </div>
+        <div class="stat-card" data-filter-trigger="completed" title="Filter by Completed tasks">
+          <div class="stat-icon done-icon">✅</div>
+          <div class="stat-info">
+            <span class="stat-value" id="completedCount">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+          <span class="card-indicator success"></span>
+        </div>
+      </section>
+
+      <!-- Controls & Filter Row -->
+      <section class="filter-row">
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-tab active" role="tab" data-filter="all" aria-selected="true">All Tasks</button>
+          <button class="filter-tab" role="tab" data-filter="pending" aria-selected="false">Pending</button>
+          <button class="filter-tab" role="tab" data-filter="completed" aria-selected="false">Completed</button>
+        </div>
+
+        <div class="filter-sort-controls">
+          <span class="filter-results-info" id="resultsCountText">Showing all tasks</span>
+        </div>
+      </section>
+
+      <!-- Add Task Form (Toggleable Card) -->
+      <section class="add-task-form-card hidden" id="addTaskFormCard">
+        <form id="addTaskForm" novalidate>
+          <div class="form-title-row">
+            <h3>Add New Task</h3>
+            <span class="char-count" id="charCountDisplay">0 / 120</span>
+          </div>
+          <div class="form-row">
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="taskTitleInput"
+                class="form-input"
+                placeholder="What needs to be done? (e.g., Prepare quarterly deck)"
+                maxlength="120"
+                aria-label="Task title"
+                autocomplete="off"
+              />
+              <p class="form-error hidden" id="formError" role="alert">Please enter a task title (max 120 chars).</p>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="submitTaskBtn">Create Task</button>
+              <button type="button" class="btn-cancel" id="cancelAddBtn">Cancel</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Task List Container -->
+      <section class="task-list-section">
+        <ul class="task-list" id="taskList" aria-label="Task list">
+          <!-- Dynamic task items injected via JavaScript -->
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- ══════ RIGHT PANEL ═════════════════════════════════════ -->
+    <aside class="right-panel" id="rightPanel">
+
+      <!-- Mini Calendar -->
+      <div class="panel-card calendar-card">
+        <div class="cal-header">
+          <button class="cal-nav" id="calPrev" aria-label="Previous month" title="Previous Month">‹</button>
+          <span class="cal-title" id="calTitle">November 2026</span>
+          <button class="cal-nav" id="calNext" aria-label="Next month" title="Next Month">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid">
+          <span class="cal-dow">Su</span><span class="cal-dow">Mo</span><span class="cal-dow">Tu</span>
+          <span class="cal-dow">We</span><span class="cal-dow">Th</span><span class="cal-dow">Fr</span>
+          <span class="cal-dow">Sa</span>
+          <!-- Day cells rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Quick Overview / Circular Progress -->
+      <div class="panel-card overview-card">
+        <h3 class="panel-heading">Productivity Rate</h3>
+        <div class="progress-ring-wrap">
+          <svg class="progress-ring" viewBox="0 0 80 80">
+            <circle class="ring-bg" cx="40" cy="40" r="34" />
+            <circle class="ring-fill" cx="40" cy="40" r="34" id="progressRing" />
+          </svg>
+          <div class="ring-label-wrap">
+            <span class="ring-label" id="progressPct">0%</span>
+            <span class="ring-sub">Done</span>
+          </div>
+        </div>
+        <p class="overview-label" id="overviewStatusText">0 of 0 tasks completed</p>
+      </div>
+
+      <!-- Productivity Motivation Card -->
+      <div class="panel-card reminder-card">
+        <div class="reminder-header">
+          <span class="reminder-icon">💡</span>
+          <h3 class="panel-heading">Daily Insight</h3>
+        </div>
+        <p class="reminder-text" id="quoteText">"Focus on being productive instead of busy. Break large goals into small daily steps."</p>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

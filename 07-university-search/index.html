@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UniFinder — Global University Explorer. Search universities worldwide by country, discover campuses, locations, and visit official websites.">
+  <title>UniFinder — Global University Explorer</title>
+
+  <!-- Google Fonts: Manrope (Headings) & DM Sans (Interface / Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       Site Header & Navigation
+       ========================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-container">
+      <a href="#hero" class="logo" aria-label="UniFinder Home">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </div>
+        <span>Uni<span class="logo-highlight">Finder</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#destinations" class="nav-link">Destinations</a></li>
+          <li><a href="#directory" class="nav-link">Directory</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+        <a href="#directory" class="btn-primary-pill">
+          <span>Find Universities</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </nav>
+
+      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         Hero Section
+         ========================================================================= -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <svg class="hero-badge-icon" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+            </svg>
+            <span>Global University Explorer &bull; Public Directory</span>
+          </div>
+
+          <h1 class="hero-title">
+            Discover Your Next <span>Academic Chapter</span> Worldwide
+          </h1>
+
+          <p class="hero-subtitle">
+            UniFinder gives prospective students, counselors, and researchers an effortless starting point to discover higher education institutions in any country, with instant filtering and verified official portals.
+          </p>
+
+          <!-- Country Search Panel -->
+          <form class="search-panel" id="countrySearchForm" role="search" aria-label="Search universities by country">
+            <div class="search-input-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="text"
+                id="countryInput"
+                class="country-input"
+                placeholder="Enter a country (e.g., Canada, Germany, Japan...)"
+                list="countriesList"
+                autocomplete="off"
+                required
+                aria-label="Country name input"
+              >
+              <button type="button" class="btn-clear-input" id="clearCountryBtn" aria-label="Clear country text">
+                &times;
+              </button>
+            </div>
+
+            <button type="submit" class="btn-search" id="searchSubmitBtn">
+              <span>Search Institutions</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Datalist for autocomplete -->
+          <datalist id="countriesList">
+            <option value="United States"></option>
+            <option value="United Kingdom"></option>
+            <option value="Canada"></option>
+            <option value="Australia"></option>
+            <option value="Germany"></option>
+            <option value="France"></option>
+            <option value="India"></option>
+            <option value="Japan"></option>
+            <option value="Netherlands"></option>
+            <option value="Sweden"></option>
+            <option value="Switzerland"></option>
+            <option value="Singapore"></option>
+            <option value="Italy"></option>
+            <option value="Spain"></option>
+            <option value="China"></option>
+            <option value="Brazil"></option>
+            <option value="South Korea"></option>
+            <option value="Ireland"></option>
+            <option value="New Zealand"></option>
+            <option value="Mexico"></option>
+            <option value="South Africa"></option>
+          </datalist>
+
+          <!-- Quick Suggestion Chips -->
+          <div class="quick-suggestions">
+            <span class="suggestions-label">Popular searches:</span>
+            <button type="button" class="chip-btn" data-country="United States">United States</button>
+            <button type="button" class="chip-btn" data-country="United Kingdom">United Kingdom</button>
+            <button type="button" class="chip-btn" data-country="Canada">Canada</button>
+            <button type="button" class="chip-btn" data-country="Australia">Australia</button>
+            <button type="button" class="chip-btn" data-country="Germany">Germany</button>
+            <button type="button" class="chip-btn" data-country="France">France</button>
+            <button type="button" class="chip-btn" data-country="India">India</button>
+          </div>
+        </div>
+
+        <!-- Hero Visual (EduBrink Style Educational Card) -->
+        <div class="hero-visual">
+          <div class="visual-card-main">
+            <div class="visual-top-bar">
+              <div class="visual-dots">
+                <span class="visual-dot red"></span>
+                <span class="visual-dot yellow"></span>
+                <span class="visual-dot green"></span>
+              </div>
+              <span class="visual-tag">Hipolabs API Active</span>
+            </div>
+
+            <div class="visual-illustration">
+              <div class="campus-icon">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <h3>Global Higher Education</h3>
+              <p>Explore accredited campus locations &amp; academic portals</p>
+            </div>
+
+            <div class="visual-metrics">
+              <div class="metric-box">
+                <div class="metric-num">10k+</div>
+                <div class="metric-label">Institutions</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-num">200+</div>
+                <div class="metric-label">Countries</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-num">100%</div>
+                <div class="metric-label">Open Access</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="floating-card floating-card-1">
+            <div class="floating-icon pink">🏛️</div>
+            <div class="floating-text">
+              <strong>Official Portals</strong>
+              <span>Direct admissions links</span>
+            </div>
+          </div>
+
+          <div class="floating-card floating-card-2">
+            <div class="floating-icon green">⚡</div>
+            <div class="floating-text">
+              <strong>Instant Filtering</strong>
+              <span>Client-side A&ndash;Z sort</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Popular Destinations Section (FR-09)
+         ========================================================================= -->
+    <section class="destinations-section" id="destinations">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Featured Hubs</span>
+          <h2 class="section-title">Popular Study Destinations</h2>
+          <p class="section-subtitle">
+            Select a world-renowned destination below to immediately load matching universities and campuses into the directory.
+          </p>
+        </div>
+
+        <div class="destinations-grid">
+          <!-- Card 1: United States -->
+          <article class="destination-card" data-country="United States" role="button" tabindex="0" aria-label="Explore universities in United States">
+            <div class="dest-flag-wrap">🇺🇸</div>
+            <h3 class="dest-country">United States</h3>
+            <span class="dest-count">2,200+ Institutions</span>
+            <p class="dest-desc">Ivy League, major state research systems, and private colleges.</p>
+            <span class="dest-action">
+              <span>Explore</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </article>
+
+          <!-- Card 2: United Kingdom -->
+          <article class="destination-card" data-country="United Kingdom" role="button" tabindex="0" aria-label="Explore universities in United Kingdom">
+            <div class="dest-flag-wrap">🇬🇧</div>
+            <h3 class="dest-country">United Kingdom</h3>
+            <span class="dest-count">180+ Institutions</span>
+            <p class="dest-desc">Historic collegiate universities, Russell Group, and innovation hubs.</p>
+            <span class="dest-action">
+              <span>Explore</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </article>
+
+          <!-- Card 3: Canada -->
+          <article class="destination-card" data-country="Canada" role="button" tabindex="0" aria-label="Explore universities in Canada">
+            <div class="dest-flag-wrap">🇨🇦</div>
+            <h3 class="dest-country">Canada</h3>
+            <span class="dest-count">100+ Institutions</span>
+            <p class="dest-desc">Top research centers, U15 institutions, and diverse metropolitan campuses.</p>
+            <span class="dest-action">
+              <span>Explore</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </article>
+
+          <!-- Card 4: Australia -->
+          <article class="destination-card" data-country="Australia" role="button" tabindex="0" aria-label="Explore universities in Australia">
+            <div class="dest-flag-wrap">🇦🇺</div>
+            <h3 class="dest-country">Australia</h3>
+            <span class="dest-count">40+ Institutions</span>
+            <p class="dest-desc">Group of Eight universities, Pacific research centers, and global campuses.</p>
+            <span class="dest-action">
+              <span>Explore</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </article>
+
+          <!-- Card 5: Germany -->
+          <article class="destination-card" data-country="Germany" role="button" tabindex="0" aria-label="Explore universities in Germany">
+            <div class="dest-flag-wrap">🇩🇪</div>
+            <h3 class="dest-country">Germany</h3>
+            <span class="dest-count">400+ Institutions</span>
+            <p class="dest-desc">TU9 technical universities, public research, and engineering powerhouses.</p>
+            <span class="dest-action">
+              <span>Explore</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </article>
+
+          <!-- Card 6: France -->
+          <article class="destination-card" data-country="France" role="button" tabindex="0" aria-label="Explore universities in France">
+            <div class="dest-flag-wrap">🇫🇷</div>
+            <h3 class="dest-country">France</h3>
+            <span class="dest-count">120+ Institutions</span>
+            <p class="dest-desc">Grandes Écoles, Sorbonne legacy, and cutting-edge science institutes.</p>
+            <span class="dest-action">
+              <span>Explore</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         University Directory (Results & Controls) Section
+         ========================================================================= -->
+    <section class="directory-section" id="directory">
+      <div class="container">
+        <!-- Directory Header Row -->
+        <div class="directory-header-row">
+          <div class="directory-title-wrap">
+            <h2>University Directory</h2>
+            <div class="directory-status-line">
+              <span class="status-country-badge" id="activeCountryBadge" style="display: none;"></span>
+              <span class="status-count-badge" id="resultCountBadge">
+                <span>Ready to search</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Directory Toolbar (Name Filter & Sort) -->
+        <div class="directory-toolbar">
+          <!-- Client-Side Name Filter (FR-04) -->
+          <div class="filter-input-wrap">
+            <svg class="filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="filterInput"
+              class="filter-input"
+              placeholder="Filter current results by university name..."
+              aria-label="Filter universities by name"
+            >
+            <button type="button" class="btn-clear-filter" id="clearFilterBtn" aria-label="Clear name filter">
+              &times;
+            </button>
+          </div>
+
+          <!-- Sort Selector (FR-05) -->
+          <div class="toolbar-controls">
+            <label for="sortSelect" class="sort-label">Sort Order:</label>
+            <select id="sortSelect" class="sort-select" aria-label="Sort universities alphabetically">
+              <option value="asc">Name (A &rarr; Z)</option>
+              <option value="desc">Name (Z &rarr; A)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 1. Idle State -->
+        <div class="state-container" id="idleState">
+          <div class="state-icon-box idle">🌍</div>
+          <h3 class="state-title">Ready to Explore Higher Education</h3>
+          <p class="state-desc">
+            Enter a country in the search box above or choose one of the popular destination cards to retrieve verified universities, regional locations, and official websites.
+          </p>
+          <div class="state-actions">
+            <button type="button" class="chip-btn" data-country="United States">Search United States</button>
+            <button type="button" class="chip-btn" data-country="United Kingdom">Search United Kingdom</button>
+            <button type="button" class="chip-btn" data-country="Canada">Search Canada</button>
+            <button type="button" class="chip-btn" data-country="Australia">Search Australia</button>
+          </div>
+        </div>
+
+        <!-- 2. Loading State -->
+        <div class="skeleton-grid" id="loadingState" style="display: none;" aria-live="polite">
+          <div class="skeleton-card">
+            <div class="sk-pill"></div>
+            <div class="sk-title"></div>
+            <div class="sk-sub"></div>
+            <div class="sk-meta"></div>
+            <div class="sk-btn"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="sk-pill"></div>
+            <div class="sk-title"></div>
+            <div class="sk-sub"></div>
+            <div class="sk-meta"></div>
+            <div class="sk-btn"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="sk-pill"></div>
+            <div class="sk-title"></div>
+            <div class="sk-sub"></div>
+            <div class="sk-meta"></div>
+            <div class="sk-btn"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="sk-pill"></div>
+            <div class="sk-title"></div>
+            <div class="sk-sub"></div>
+            <div class="sk-meta"></div>
+            <div class="sk-btn"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="sk-pill"></div>
+            <div class="sk-title"></div>
+            <div class="sk-sub"></div>
+            <div class="sk-meta"></div>
+            <div class="sk-btn"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="sk-pill"></div>
+            <div class="sk-title"></div>
+            <div class="sk-sub"></div>
+            <div class="sk-meta"></div>
+            <div class="sk-btn"></div>
+          </div>
+        </div>
+
+        <!-- 3. Empty State (0 results from API) -->
+        <div class="state-container" id="emptyState" style="display: none;">
+          <div class="state-icon-box empty">🔍</div>
+          <h3 class="state-title">No Universities Found for "<span id="emptyStateCountryName"></span>"</h3>
+          <p class="state-desc">
+            We couldn't find matching university records. Please check the spelling or try standard country names (e.g. try <strong>"United Kingdom"</strong> instead of "UK", or <strong>"United States"</strong> instead of "USA").
+          </p>
+          <div class="state-actions">
+            <button type="button" class="btn-primary-pill empty-suggestion-btn" data-country="United States">Try United States</button>
+            <button type="button" class="btn-primary-pill empty-suggestion-btn" data-country="United Kingdom">Try United Kingdom</button>
+            <button type="button" class="btn-primary-pill empty-suggestion-btn" data-country="Canada">Try Canada</button>
+          </div>
+        </div>
+
+        <!-- 4. No Filter Match State (API has results, but client filter matched 0) -->
+        <div class="state-container" id="noFilterMatchState" style="display: none;">
+          <div class="state-icon-box empty">📝</div>
+          <h3 class="state-title">No Universities Match Your Filter</h3>
+          <p class="state-desc">
+            No institutions match "<strong><span id="noFilterTerm"></span></strong>" in this country. Try adjusting your search term or clearing the filter.
+          </p>
+          <div class="state-actions">
+            <button type="button" class="btn-primary-pill" id="btnClearNoFilter">Clear Name Filter</button>
+          </div>
+        </div>
+
+        <!-- 5. Error State -->
+        <div class="state-container" id="errorState" style="display: none;">
+          <div class="state-icon-box error">⚠️</div>
+          <h3 class="state-title">Connection Notice</h3>
+          <p class="state-desc" id="errorDesc">
+            Unable to communicate with the Hipolabs public universities service. Please check your network or try again.
+          </p>
+          <div class="state-actions">
+            <button type="button" class="btn-primary-pill" id="btnRetrySearch">Retry Search</button>
+            <button type="button" class="btn-primary-pill" id="btnLoadOfflineSample" style="background: #242321; display: none;">
+              Load Sample Data
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. Results Grid (Populated dynamically via JavaScript) -->
+        <div class="results-grid" id="resultsGrid" style="display: none;"></div>
+
+        <!-- Pagination / Load More Controls (FR-06) -->
+        <div class="pagination-controls" id="paginationControls" style="display: none;">
+          <button type="button" class="load-more-btn" id="loadMoreBtn">
+            <span>Load More Universities</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <span class="pagination-progress" id="paginationProgress"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         How It Works Section
+         ========================================================================= -->
+    <section class="how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Simple 3-Step Process</span>
+          <h2 class="section-title">How UniFinder Works</h2>
+          <p class="section-subtitle">
+            From exploring study destinations to connecting with official university admissions portals in seconds.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-number">01</span>
+            <div class="step-icon-wrap pink">🌍</div>
+            <h3>1. Choose a Country</h3>
+            <p>
+              Type any country name into the search bar or select one of our curated popular destination shortcuts to fetch verified higher education institutions.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">02</span>
+            <div class="step-icon-wrap yellow">⚡</div>
+            <h3>2. Filter &amp; Sort Instantly</h3>
+            <p>
+              Search by university name in real-time or sort alphabetically A&ndash;Z and Z&ndash;A. Everything runs on the client-side with zero additional latency.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">03</span>
+            <div class="step-icon-wrap green">🎓</div>
+            <h3>3. Visit Official Portals</h3>
+            <p>
+              Inspect campus locations, primary web domains, and click to visit official university websites safely in a new browser tab.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         About & Data Attribution Section
+         ========================================================================= -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-banner">
+          <div class="about-grid">
+            <div class="about-content">
+              <h2>About UniFinder</h2>
+              <p>
+                UniFinder was created to eliminate the initial friction of international university research. Instead of navigating dozens of scattered directories or paid ad portals, UniFinder provides a fast, lightweight, and distraction-free starting point.
+              </p>
+              <p>
+                Whether you are a prospective undergraduate or postgraduate student, an academic counselor assembling a shortlist, or a researcher tracking institutional domains, UniFinder delivers clean data right when you need it.
+              </p>
+            </div>
+
+            <div class="attribution-card">
+              <h4>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary-accent);">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <span>Data Source &amp; Attribution</span>
+              </h4>
+              <p>
+                University records are retrieved live via the open-source <a href="https://universities.hipolabs.com/" target="_blank" rel="noopener noreferrer" class="api-link">Hipolabs Universities API</a>, maintained through the community project <a href="https://github.com/Hipo/university-domains-list" target="_blank" rel="noopener noreferrer" class="api-link">Hipo/university-domains-list</a>.
+              </p>
+              <p>
+                <em>Note:</em> Field completeness (such as states or official domains) can vary by country. Users are encouraged to verify admissions, tuition, and accreditation directly on official institution websites.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       Site Footer
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="logo">
+            <div class="logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <span>Uni<span class="logo-highlight">Finder</span></span>
+          </a>
+          <p class="footer-bio">
+            A lightweight, open-access university explorer designed to help students, counselors, and educators discover higher education institutions worldwide.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#destinations">Popular Destinations</a></li>
+            <li><a href="#directory">University Directory</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#about">About &amp; Attribution</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Destinations</h4>
+          <div class="footer-dest-chips">
+            <button type="button" class="footer-chip" data-country="United States">USA</button>
+            <button type="button" class="footer-chip" data-country="United Kingdom">UK</button>
+            <button type="button" class="footer-chip" data-country="Canada">Canada</button>
+            <button type="button" class="footer-chip" data-country="Australia">Australia</button>
+            <button type="button" class="footer-chip" data-country="Germany">Germany</button>
+            <button type="button" class="footer-chip" data-country="France">France</button>
+            <button type="button" class="footer-chip" data-country="India">India</button>
+            <button type="button" class="footer-chip" data-country="Japan">Japan</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Privacy &amp; Terms</h4>
+          <p style="font-size: 0.85rem; color: #A6A096; line-height: 1.5; margin-bottom: 8px;">
+            UniFinder does not require registration, does not collect personal data, and performs requests client-side directly against public open data endpoints.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 UniFinder &bull; Open University Explorer &bull; Version 1.0</p>
+        <button type="button" class="btn-back-top" id="backToTopBtn" aria-label="Scroll back to top">
+          <span>Back to Top</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Script -->
+  <script src="js/script.js"></script>
+</body>
+</html>

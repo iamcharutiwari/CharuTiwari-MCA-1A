@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaughLab – Premium Random Joke Generator</title>
+  
+  <!-- Fonts: Outfit / Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Floating Background Elements -->
+  <div class="blob blob-purple"></div>
+  <div class="blob blob-blue"></div>
+  <div class="blob blob-pink"></div>
+  <div class="floating-emojis" aria-hidden="true">
+    <span class="float-emoji e1">😂</span>
+    <span class="float-emoji e2">✨</span>
+    <span class="float-emoji e3">🎭</span>
+    <span class="float-emoji e4">🚀</span>
+    <span class="float-emoji e5">🎉</span>
+    <span class="float-emoji e6">⚡</span>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ── 1. Sticky Glassmorphism Navbar ───────────────────────── -->
+  <header class="navbar-wrapper">
+    <nav class="navbar glass-card">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <span class="brand-text">Laugh<span class="brand-highlight">Lab</span></span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#generator" class="nav-link active">Generator</a>
+        <a href="#jotd" class="nav-link">Daily Joke</a>
+        <a href="#favorites" class="nav-link">Favorites (<span id="navFavCount">0</span>)</a>
+        <a href="#history" class="nav-link">History</a>
+      </div>
+
+      <div class="nav-controls">
+        <button id="surpriseBtn" class="btn-subtle" title="Surprise Me with any wild joke!">
+          <span class="btn-icon">🎲</span>
+          <span class="btn-label">Surprise Me</span>
+        </button>
+
+        <button id="themeToggle" class="btn-icon-only glass-button" title="Toggle Theme (Dark / Light)" aria-label="Toggle Theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+
+    <!-- ── 2. Hero Section ────────────────────────────────────── -->
+    <section class="hero-section">
+      <div class="badge-pill">
+        <span class="pulse-dot"></span> Powered by JokeAPI v2 & LocalStorage
+      </div>
+      <h1 class="hero-title">Need a Laugh? <span class="gradient-text">We've Got You.</span></h1>
+      <p class="hero-subtitle">
+        Instant humor engine serving fresh, category-filtered laughs. Hit <kbd class="kbd-badge">Space</kbd> or click below to generate your daily boost of serotonin.
+      </p>
+    </section>
+
+    <!-- ── 3. Category Filter Chips ───────────────────────────── -->
+    <section class="category-section" id="categories">
+      <div class="category-scroll">
+        <button class="cat-pill active" data-category="Any">
+          <span class="cat-emoji">🌐</span> Any Category
+        </button>
+        <button class="cat-pill" data-category="Programming">
+          <span class="cat-emoji">💻</span> Programming
+        </button>
+        <button class="cat-pill" data-category="Miscellaneous">
+          <span class="cat-emoji">🎈</span> Miscellaneous
+        </button>
+        <button class="cat-pill" data-category="Pun">
+          <span class="cat-emoji">🧀</span> Pun
+        </button>
+        <button class="cat-pill" data-category="Spooky">
+          <span class="cat-emoji">👻</span> Spooky
+        </button>
+        <button class="cat-pill" data-category="Christmas">
+          <span class="cat-emoji">🎄</span> Christmas
+        </button>
+        <button class="cat-pill" data-category="Dark">
+          <span class="cat-emoji">🌑</span> Dark
+        </button>
+      </div>
+    </section>
+
+    <!-- ── 4. Central Interactive Joke Card ──────────────────── -->
+    <section class="generator-section" id="generator">
+      <div class="joke-card-container">
+        
+        <div class="joke-card glass-card main-joke-card" id="mainJokeCard">
+          
+          <!-- Card Header / Meta -->
+          <div class="card-header">
+            <span class="category-badge" id="jokeCategoryBadge">
+              <span class="badge-dot"></span>
+              <span id="jokeCategoryText">Any</span>
+            </span>
+
+            <div class="card-meta">
+              <span class="joke-type-pill" id="jokeTypeBadge">two-part</span>
+              <span class="joke-id-pill" id="jokeIdBadge">#42</span>
+            </div>
+          </div>
+
+          <!-- Joke Body Area -->
+          <div class="card-body">
+            
+            <!-- Skeleton Loader -->
+            <div class="skeleton-loader hidden" id="cardSkeleton">
+              <div class="skeleton-line full"></div>
+              <div class="skeleton-line half"></div>
+              <div class="skeleton-punchline-box"></div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="joke-content" id="jokeContentWrapper">
+              
+              <!-- Setup or Single Joke -->
+              <div class="joke-setup-wrap">
+                <span class="quote-mark">“</span>
+                <p class="joke-text setup-text" id="jokeSetup">
+                  Click 'Generate Joke' or press Space to get your first dose of humor!
+                </p>
+              </div>
+
+              <!-- Delivery (for two-part) -->
+              <div class="punchline-box hidden" id="punchlineBox">
+                <button class="reveal-btn" id="revealPunchlineBtn">
+                  <span>👀 Click to reveal punchline</span>
+                </button>
+                <p class="punchline-text hidden" id="jokeDelivery"></p>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Card Actions Toolbar -->
+          <div class="card-footer">
+            <div class="action-buttons-left">
+              <button id="favoriteBtn" class="action-btn fav-btn" title="Save to Favorites" aria-label="Save to Favorites">
+                <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span class="action-btn-text">Favorite</span>
+              </button>
+
+              <button id="copyBtn" class="action-btn" title="Copy to Clipboard" aria-label="Copy to Clipboard">
+                <span class="action-icon">📋</span>
+                <span class="action-btn-text">Copy</span>
+              </button>
+
+              <button id="shareBtn" class="action-btn" title="Share Joke" aria-label="Share Joke">
+                <span class="action-icon">🔗</span>
+                <span class="action-btn-text">Share</span>
+              </button>
+            </div>
+
+            <div class="action-buttons-right">
+              <button id="generateBtn" class="btn-primary generate-btn">
+                <span class="btn-spinner hidden" id="btnSpinner"></span>
+                <span class="btn-icon" id="btnIcon">⚡</span>
+                <span class="btn-text" id="btnText">Generate Joke</span>
+                <kbd class="kbd-badge small">Space</kbd>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── 5. Joke of the Day Section ────────────────────────── -->
+    <section class="section-container" id="jotd">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-badge">Daily Curated</span>
+          <h2 class="section-title">Joke of the Day 🌟</h2>
+        </div>
+        <span class="date-chip" id="jotdDate">Today's Pick</span>
+      </div>
+
+      <div class="glass-card jotd-card">
+        <div class="jotd-header">
+          <span class="category-badge"><span class="badge-dot"></span>Programming</span>
+          <button id="jotdCopyBtn" class="action-btn small" title="Copy Daily Joke">📋 Copy</button>
+        </div>
+        <p class="jotd-setup" id="jotdSetup">Why do programmers prefer dark mode?</p>
+        <p class="jotd-delivery" id="jotdDelivery">Because light attracts bugs!</p>
+      </div>
+    </section>
+
+    <!-- ── 6. Favorites Section ──────────────────────────────── -->
+    <section class="section-container" id="favorites">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-badge">Saved Collection</span>
+          <h2 class="section-title">Your Favorites ❤️</h2>
+        </div>
+        <button id="clearFavoritesBtn" class="btn-danger-outline hidden">Clear All</button>
+      </div>
+
+      <div id="favoritesList" class="cards-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ── 7. Joke History Section ───────────────────────────── -->
+    <section class="section-container" id="history">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-badge">Recent Laughs</span>
+          <h2 class="section-title">Joke History ⏳</h2>
+        </div>
+        <button id="clearHistoryBtn" class="btn-danger-outline hidden">Clear History</button>
+      </div>
+
+      <div id="historyList" class="cards-grid history-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── 8. Stylish Footer ───────────────────────────────────── -->
+  <footer class="app-footer">
+    <div class="footer-content glass-card">
+      <div class="footer-brand">
+        <span class="brand-text">Laugh<span class="brand-highlight">Lab</span></span>
+        <p>Your instant daily dose of clean, developer-approved humor.</p>
+      </div>
+
+      <div class="footer-credits">
+        <p>Jokes delivered via <a href="https://v2.jokeapi.dev/" target="_blank" rel="noopener noreferrer">JokeAPI v2</a> by Sv443</p>
+        <p>&copy; 2026 LaughLab. Built with HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+</body>
+</html>
